@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exoplanet Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">EXO<span>PLANET</span></a>
+    <div class="header-label">NASA DATA EXPLORER</div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <p class="eyebrow">THE UNIVERSE IS BIGGER THAN WE IMAGINE</p>
+      <h1>Discover <span>New Worlds.</span></h1>
+      <p class="subtitle">
+        Explore planets orbiting distant stars.
+        Discover worlds beyond our solar system.
+      </p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>PLANETS LOADED</p>
+        <h2 id="planet-count">—</h2>
+      </div>
+      <div class="stat-card">
+        <p>DATA SOURCE</p>
+        <h2>NASA</h2>
+      </div>
+      <div class="stat-card">
+        <p>DATABASE</p>
+        <h2>EXOPLANET ARCHIVE</h2>
+      </div>
+    </section>
+
+    <section class="explorer">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE DATABASE</p>
+          <h2>Explore Exoplanets</h2>
+        </div>
+        <button id="refresh-btn">↻ Refresh Data</button>
+      </div>
+
+      <input
+        type="text"
+        id="search"
+        placeholder="Search planets or host stars..."
+      >
+
+      <div id="status">Connecting to NASA...</div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>PLANET</th>
+              <th>HOST STAR</th>
+              <th>RADIUS</th>
+              <th>MASS</th>
+              <th>DISTANCE</th>
+              <th>ORBIT</th>
+              <th>TEMP.</th>
+              <th>DISCOVERED</th>
+            </tr>
+          </thead>
+          <tbody id="planet-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      DATA PROVIDED BY NASA EXOPLANET ARCHIVE
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
