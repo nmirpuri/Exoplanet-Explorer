@@ -1,5 +1,5 @@
 
-const API_URL = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync";
+const API_URL = "https://exoplanet-explorer-two.vercel.app/api/planets";
 
 const query = `
   SELECT TOP 100
@@ -45,13 +45,9 @@ async function loadPlanets() {
   count.textContent = "—";
 
   try {
-    const params = new URLSearchParams({
-      query: query,
-      format: "json"
-    });
+const response = await fetch(API_URL);
 
-    const response = await fetch(`${API_URL}?${params}`);
-
+    
     if (!response.ok) {
       throw new Error(`NASA API returned ${response.status}`);
     }
