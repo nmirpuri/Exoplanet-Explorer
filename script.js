@@ -22,7 +22,23 @@ const search = document.getElementById("search");
 const refreshButton = document.getElementById("refresh-btn");
 
 let planets = [];
+let displayedPlanets = [];
 
+let sortColumn = null;
+let sortAscending = true;
+
+const columns = [
+  "pl_name",
+  "hostname",
+  "pl_rade",
+  "pl_bmasse",
+  "sy_dist",
+  "pl_orbper",
+  "pl_eqt",
+  "disc_year"
+];
+
+// LOAD PLANETS FROM NASA
 async function loadPlanets() {
   status.textContent = "Connecting to NASA...";
   tableBody.replaceChildren();
@@ -47,11 +63,15 @@ async function loadPlanets() {
     }
 
     planets = data;
+    displayedPlanets = [...planets];
 
-    renderPlanets(planets);
+    sortColumn = null;
+    sortAscending = true;
 
-    status.textContent = `Successfully loaded ${planets.length} planets from NASA.`;
-    count.textContent = planets.length;
+    renderPlanets(displayedPlanets);
+
+    status.textContent =
+      `Successfully loaded ${planets.length} planets from NASA.`;
 
   } catch (error) {
     console.error("NASA API Error:", error);
@@ -60,9 +80,11 @@ async function loadPlanets() {
       "Unable to retrieve planet data. Please try refreshing.";
 
     tableBody.replaceChildren();
+    count.textContent = "0";
   }
 }
 
+// FORMAT VALUES
 function format(value, decimals = 2) {
   if (value === null || value === undefined || value === "") {
     return "Unknown";
@@ -77,6 +99,7 @@ function format(value, decimals = 2) {
     : "Unknown";
 }
 
+// DISPLAY PLANETS
 function renderPlanets(data) {
   tableBody.replaceChildren();
 
@@ -102,22 +125,74 @@ function renderPlanets(data) {
 
     tableBody.appendChild(row);
   });
+
+  count.textContent = data.length;
 }
 
+// SEARCH PLANETS
 search.addEventListener("input", () => {
   const term = search.value.toLowerCase().trim();
 
-  const filtered = planets.filter(planet =>
+  displayedPlanets = planets.filter(planet =>
     String(planet.pl_name || "").toLowerCase().includes(term) ||
     String(planet.hostname || "").toLowerCase().includes(term)
   );
 
-  renderPlanets(filtered);
+  if (sortColumn !== null) {
+    sortDisplayedPlanets();
+  } else {
+    renderPlanets(displayedPlanets);
+  }
 
   status.textContent =
-    `Showing ${filtered.length} of ${planets.length} planets.`;
+    `Showing ${displayedPlanets.length} of ${planets.length} planets.`;
 });
 
+// SORT PLANETS
+function sortPlanets(columnIndex) {
+  const column = columns[columnIndex];
+
+  if (sortColumn === column) {
+    sortAscending = !sortAscending;
+  } else {
+    sortColumn = column;
+    sortAscending = true;
+  }
+
+  sortDisplayedPlanets();
+}
+
+// APPLY SORTING
+function sortDisplayedPlanets() {
+  displayedPlanets.sort((a, b) => {
+    const first = a[sortColumn];
+    const second = b[sortColumn];
+
+    if (first == null || first === "") return 1;
+    if (second == null || second === "") return -1;
+
+    const firstNumber = Number(first);
+    const secondNumber = Number(second);
+
+    let comparison;
+
+    if (
+      Number.isFinite(firstNumber) &&
+      Number.isFinite(secondNumber)
+    ) {
+      comparison = firstNumber - secondNumber;
+    } else {
+      comparison = String(first).localeCompare(String(second));
+    }
+
+    return sortAscending ? comparison : -comparison;
+  });
+
+  renderPlanets(displayedPlanets);
+}
+
+// REFRESH BUTTON
 refreshButton.addEventListener("click", loadPlanets);
 
+// INITIAL LOAD
 loadPlanets();
