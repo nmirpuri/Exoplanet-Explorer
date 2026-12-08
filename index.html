@@ -59,18 +59,20 @@
 
       <div class="table-wrapper">
         <table>
-          <thead>
-            <tr>
-              <th>PLANET</th>
-              <th>HOST STAR</th>
-              <th>RADIUS</th>
-              <th>MASS</th>
-              <th>DISTANCE</th>
-              <th>ORBIT</th>
-              <th>TEMP.</th>
-              <th>DISCOVERED</th>
-            </tr>
-          </thead>
+
+<thead>
+  <tr>
+    <th onclick="sortPlanets(0)">PLANET ↕</th>
+    <th onclick="sortPlanets(1)">HOST STAR ↕</th>
+    <th onclick="sortPlanets(2)">RADIUS ↕</th>
+    <th onclick="sortPlanets(3)">MASS ↕</th>
+    <th onclick="sortPlanets(4)">DISTANCE ↕</th>
+    <th onclick="sortPlanets(5)">ORBIT ↕</th>
+    <th onclick="sortPlanets(6)">TEMP. ↕</th>
+    <th onclick="sortPlanets(7)">DISCOVERED ↕</th>
+  </tr>
+</thead>
+
           <tbody id="planet-table"></tbody>
         </table>
       </div>
