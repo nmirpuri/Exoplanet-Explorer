@@ -125,6 +125,30 @@
     </section>
 
 
+    
+    <section class="database-section" id="database">
+      <div class="database-heading">
+        <div><div class="section-kicker">EXPLORE THE UNIVERSE</div><h2>Exoplanet Database</h2><p>Search and investigate known planetary discoveries. Select any row to open its profile above.</p></div>
+        <button class="refresh-button" id="refresh-btn" type="button"><span>↻</span> Refresh data</button>
+      </div>
+      <div class="database-toolbar">
+        <div class="search-box"><span class="search-icon">⌕</span><input type="search" id="search" placeholder="Search planets or host stars..." autocomplete="off"><span class="search-shortcut">NASA ARCHIVE</span></div>
+        <div class="database-count"><span class="status-dot"></span><span id="status">Connecting to NASA...</span></div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead><tr>
+            <th onclick="sortPlanets(0)">PLANET ↕</th><th onclick="sortPlanets(1)">HOST STAR ↕</th><th onclick="sortPlanets(2)">RADIUS ↕</th><th onclick="sortPlanets(3)">MASS ↕</th><th onclick="sortPlanets(4)">DISTANCE ↕</th><th onclick="sortPlanets(5)">ORBIT ↕</th><th onclick="sortPlanets(6)">TEMP. ↕</th><th onclick="sortPlanets(7)">DISCOVERED ↕</th>
+          </tr></thead>
+          <tbody id="planet-table"><tr><td colspan="8" class="loading-cell"><span class="loading-spinner"></span> Establishing connection to the archive...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span>DATA SOURCE: NASA EXOPLANET ARCHIVE</span><span>SHOWING <strong id="planet-count-footer">—</strong> RECORDS</span></div>
+    </section>
+    
+
+
+
 <section class="curiosities-section" id="curiosities">
   <div class="curiosities-heading">
     <div>
@@ -294,28 +318,8 @@
   </div>
 </section>
 
-    
-    <section class="database-section" id="database">
-      <div class="database-heading">
-        <div><div class="section-kicker">EXPLORE THE UNIVERSE</div><h2>Exoplanet Database</h2><p>Search and investigate known planetary discoveries. Select any row to open its profile above.</p></div>
-        <button class="refresh-button" id="refresh-btn" type="button"><span>↻</span> Refresh data</button>
-      </div>
-      <div class="database-toolbar">
-        <div class="search-box"><span class="search-icon">⌕</span><input type="search" id="search" placeholder="Search planets or host stars..." autocomplete="off"><span class="search-shortcut">NASA ARCHIVE</span></div>
-        <div class="database-count"><span class="status-dot"></span><span id="status">Connecting to NASA...</span></div>
-      </div>
-      <div class="table-container">
-        <table>
-          <thead><tr>
-            <th onclick="sortPlanets(0)">PLANET ↕</th><th onclick="sortPlanets(1)">HOST STAR ↕</th><th onclick="sortPlanets(2)">RADIUS ↕</th><th onclick="sortPlanets(3)">MASS ↕</th><th onclick="sortPlanets(4)">DISTANCE ↕</th><th onclick="sortPlanets(5)">ORBIT ↕</th><th onclick="sortPlanets(6)">TEMP. ↕</th><th onclick="sortPlanets(7)">DISCOVERED ↕</th>
-          </tr></thead>
-          <tbody id="planet-table"><tr><td colspan="8" class="loading-cell"><span class="loading-spinner"></span> Establishing connection to the archive...</td></tr></tbody>
-        </table>
-      </div>
-      <div class="table-footer"><span>DATA SOURCE: NASA EXOPLANET ARCHIVE</span><span>SHOWING <strong id="planet-count-footer">—</strong> RECORDS</span></div>
-    </section>
-    
 
+    
 
     <footer class="footer">
       <div class="brand"><span class="brand-icon">✦</span> EXOPLANET EXPLORER</div>
