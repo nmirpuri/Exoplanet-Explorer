@@ -18,5 +18,5 @@ Explore worlds beyond our solar system using real data from NASA.
 [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/)
 
 ### Live Demo
-Coming Soon 🚀
+
 https://nmirpuri.github.io/Exoplanet-Explorer/
