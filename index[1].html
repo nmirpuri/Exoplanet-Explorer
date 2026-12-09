@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070914">
+  <title>Exoplanet Explorer | Cosmic Observatory</title>
+  <meta name="description" content="Explore distant worlds and discover real exoplanets using NASA data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="space-background"></div>
+
+  <header class="navbar">
+    <a href="#" class="brand"><span class="brand-icon">✦</span><span>EXOPLANET<span class="brand-light"> EXPLORER</span></span></a>
+    <nav>
+      <a href="#overview" class="nav-link active">Overview</a>
+      <a href="#observatory" class="nav-link">Observatory</a>
+      <a href="#database" class="nav-link">Database</a>
+    </nav>
+    <div class="nav-status"><span class="status-dot"></span> DEEP SPACE</div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="overview">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE UNIVERSE IS BIGGER THAN WE KNOW</div>
+        <h1>Discover worlds<br><span class="gradient-text">beyond our own.</span></h1>
+        <p>Explore distant planetary systems, investigate alien worlds, and uncover the mysteries of our universe through real astronomical data.</p>
+        <div class="hero-actions">
+          <a href="#observatory" class="primary-button">Explore planets <span>↗</span></a>
+          <a href="#database" class="secondary-button">Browse database</a>
+        </div>
+        <div class="hero-meta"><span>DATA SOURCE</span><span class="meta-divider"></span><span>NASA EXOPLANET ARCHIVE</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="planet planet-main"></div><div class="planet planet-small"></div>
+        <div class="visual-label label-top"><span>01 / SYSTEM</span><strong>EXPLORATION</strong></div>
+        <div class="visual-label label-bottom"><span>UNKNOWN WORLDS</span><strong>INFINITE POSSIBILITIES</strong></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span>KNOWN EXOPLANETS</span><span class="stat-icon">◉</span></div><div class="stat-number" id="planet-count">—</div><div class="stat-description">Planets in current dataset</div><div class="stat-decoration blue"></div></article>
+      <article class="stat-card"><div class="stat-top"><span>HOST STARS</span><span class="stat-icon">✧</span></div><div class="stat-number" id="star-count">—</div><div class="stat-description">Unique planetary hosts</div><div class="stat-decoration purple"></div></article>
+      <article class="stat-card"><div class="stat-top"><span>AVERAGE DISTANCE</span><span class="stat-icon">◎</span></div><div class="stat-number" id="average-distance">—</div><div class="stat-description">Parsecs from Earth</div><div class="stat-decoration cyan"></div></article>
+      <article class="stat-card"><div class="stat-top"><span>DISCOVERY YEARS</span><span class="stat-icon">⌁</span></div><div class="stat-number" id="discovery-years">—</div><div class="stat-description">Year range in this dataset</div><div class="stat-decoration pink"></div></article>
+    </section>
+
+    <section class="observatory-grid" id="observatory">
+      <article class="panel system-panel">
+        <div class="panel-header">
+          <div><div class="section-kicker">VISUAL EXPLORATION</div><h2>Planetary Observatory</h2></div>
+          <span class="panel-tag" id="system-tag">SYSTEM 001</span>
+        </div>
+
+        <div class="planet-explorer">
+          <div class="planet-stage" id="planet-stage">
+            <div class="planet-starfield"></div>
+            <div class="planet-orbit-ring"></div>
+            <div class="selected-planet" id="selected-planet" aria-label="Illustrative planet visualization"></div>
+            <div class="planet-stage-label"><span>NOW EXPLORING</span><strong id="visual-planet-name">Awaiting data</strong></div>
+            <div class="planet-stage-coordinate" id="visual-planet-host">NASA EXOPLANET ARCHIVE</div>
+          </div>
+          <div class="planet-controls">
+            <button class="planet-nav-button" id="planet-prev" type="button" aria-label="Previous planet">←</button>
+            <label class="planet-select-wrap">
+              <span>SELECT A WORLD</span>
+              <select id="planet-select" aria-label="Select an exoplanet">
+                <option value="">Loading planets...</option>
+              </select>
+            </label>
+            <button class="planet-nav-button" id="planet-next" type="button" aria-label="Next planet">→</button>
+          </div>
+          <div class="selected-planet-heading">
+            <div><div class="section-kicker">SELECTED EXOPLANET</div><h3 id="selected-planet-name">Connecting to archive...</h3><p id="selected-planet-host">Waiting for planetary data</p></div>
+            <span class="panel-tag" id="selected-planet-year">—</span>
+          </div>
+          <div class="planet-facts-grid">
+            <div class="planet-fact"><span>RADIUS</span><strong id="detail-radius">—</strong><small>Earth radii</small></div>
+            <div class="planet-fact"><span>MASS</span><strong id="detail-mass">—</strong><small>Earth masses</small></div>
+            <div class="planet-fact"><span>DISTANCE</span><strong id="detail-distance">—</strong><small>Parsecs</small></div>
+            <div class="planet-fact"><span>ORBITAL PERIOD</span><strong id="detail-orbit">—</strong><small>Earth days</small></div>
+            <div class="planet-fact"><span>EST. TEMPERATURE</span><strong id="detail-temp">—</strong><small>Kelvin</small></div>
+            <div class="planet-fact"><span>DISCOVERY YEAR</span><strong id="detail-year">—</strong><small>Year discovered</small></div>
+          </div>
+          <p class="visual-disclaimer">Planet appearance is an artistic illustration. Size, temperature and orbital measurements are based on the selected NASA catalogue record.</p>
+        </div>
+        <div class="system-footer"><div><span class="mini-dot blue-dot"></span> LIVE PLANET SELECTION</div><span id="planet-position">0 / 0</span></div>
+      </article>
+
+      <article class="panel discovery-panel">
+        <div class="panel-header">
+          <div><div class="section-kicker">PLANET PROFILE</div><h2>Discovery Insights</h2></div>
+          <span class="panel-tag">LIVE DATA</span>
+        </div>
+        <div class="insight-content">
+          <div class="insight-item">
+            <div class="insight-heading"><span>Planet radius</span><span>Compared with Earth</span></div>
+            <div class="radius-comparison">
+              <div class="radius-row"><span>Earth</span><div class="radius-track"><div class="radius-fill earth-fill"></div></div><strong>1.0</strong></div>
+              <div class="radius-row"><span id="radius-planet-label">Selected</span><div class="radius-track"><div class="radius-fill selected-radius-fill" id="radius-fill"></div></div><strong id="radius-value">—</strong></div>
+            </div>
+            <p class="insight-note" id="radius-description">Select a planet to compare its radius with Earth.</p>
+          </div>
+          <div class="insight-divider"></div>
+          <div class="insight-item">
+            <div class="insight-heading"><span>World classification</span><span>Based on radius</span></div>
+            <div class="classification-card"><div class="classification-orb" id="classification-orb"></div><div><strong id="planet-class">Awaiting selection</strong><p id="planet-class-description">A quick size-based guide to this world.</p></div></div>
+          </div>
+          <div class="insight-divider"></div>
+          <div class="insight-item">
+            <div class="insight-heading"><span>Host star</span><span>Planetary system</span></div>
+            <div class="host-star-card"><span class="host-star-icon">✦</span><div><strong id="insight-host">—</strong><p id="host-description">The star this planet orbits.</p></div></div>
+          </div>
+        </div>
+        <div class="insight-footer"><span>NASA CATALOGUE MEASUREMENTS</span><span class="live-indicator" id="insight-status">● AWAITING DATA</span></div>
+      </article>
+    </section>
+
+    <section class="database-section" id="database">
+      <div class="database-heading">
+        <div><div class="section-kicker">EXPLORE THE UNIVERSE</div><h2>Exoplanet Database</h2><p>Search and investigate known planetary discoveries. Select any row to open its profile above.</p></div>
+        <button class="refresh-button" id="refresh-btn" type="button"><span>↻</span> Refresh data</button>
+      </div>
+      <div class="database-toolbar">
+        <div class="search-box"><span class="search-icon">⌕</span><input type="search" id="search" placeholder="Search planets or host stars..." autocomplete="off"><span class="search-shortcut">NASA ARCHIVE</span></div>
+        <div class="database-count"><span class="status-dot"></span><span id="status">Connecting to NASA...</span></div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead><tr>
+            <th onclick="sortPlanets(0)">PLANET ↕</th><th onclick="sortPlanets(1)">HOST STAR ↕</th><th onclick="sortPlanets(2)">RADIUS ↕</th><th onclick="sortPlanets(3)">MASS ↕</th><th onclick="sortPlanets(4)">DISTANCE ↕</th><th onclick="sortPlanets(5)">ORBIT ↕</th><th onclick="sortPlanets(6)">TEMP. ↕</th><th onclick="sortPlanets(7)">DISCOVERED ↕</th>
+          </tr></thead>
+          <tbody id="planet-table"><tr><td colspan="8" class="loading-cell"><span class="loading-spinner"></span> Establishing connection to the archive...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span>DATA SOURCE: NASA EXOPLANET ARCHIVE</span><span>SHOWING <strong id="planet-count-footer">—</strong> RECORDS</span></div>
+    </section>
+
+    <footer class="footer">
+      <div class="brand"><span class="brand-icon">✦</span> EXOPLANET EXPLORER</div>
+      <p>An independent exploration of worlds beyond our solar system.</p>
+      <span class="footer-credit">CREATED BY NIKHIL MIRPURI<br>POWERED BY NASA PUBLIC DATA</span>
+    </footer>
+  </main>
+</body>
+</html>
