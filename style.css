@@ -1210,3 +1210,151 @@ tbody tr[role="button"]:focus { outline: 1px solid var(--cyan); outline-offset: 
   .selected-planet-heading h3 { font-size: 17px; }
   .selected-planet-heading .panel-tag { font-size: 7px; padding: 6px; }
 }
+
+
+/* =========================================
+   COSMIC CURIOSITIES
+========================================= */
+
+.curiosities-section {
+  margin-top: 90px;
+}
+
+.curiosities-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.curiosities-heading h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  margin: 8px 0;
+  letter-spacing: -1px;
+}
+
+.curiosities-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.curiosities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.curiosity-card {
+  background: linear-gradient(
+    135deg,
+    rgba(18, 24, 45, 0.92),
+    rgba(13, 17, 34, 0.96)
+  );
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.curiosity-card:hover {
+  border-color: rgba(85, 170, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.curiosity-card[open] {
+  border-color: rgba(69, 224, 239, 0.35);
+  box-shadow: 0 8px 30px rgba(69, 224, 239, 0.04);
+}
+
+.curiosity-card summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.curiosity-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.curiosity-category {
+  grid-column: 1;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.curiosity-question {
+  grid-column: 1;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.curiosity-toggle {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--cyan);
+  font-size: 19px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.curiosity-card[open] .curiosity-toggle {
+  transform: rotate(45deg);
+  background: rgba(69, 224, 239, 0.08);
+}
+
+.curiosity-answer {
+  padding: 0 22px 22px;
+  animation: curiosity-reveal 0.25s ease;
+}
+
+.curiosity-answer ul {
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.curiosity-answer li {
+  padding-left: 4px;
+  margin-bottom: 5px;
+}
+
+.curiosity-answer li::marker {
+  color: var(--cyan);
+}
+
+@keyframes curiosity-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 750px) {
+  .curiosities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .curiosities-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
